@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>so_tuff fullscreen</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #ffffff; /* white background */
+    }
+
+    /* container keeps the image centered and scaled to viewport */
+    .container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* the image fills the viewport while preserving aspect ratio */
+    .container img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain; /* change to "cover" if you want the image to crop and fully cover */
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* hide default audio UI */
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- local image path (as requested) -->
+    <img src="/mnt/data/so_tuff.png" alt="so_tuff" />
+  </div>
+
+  <!-- local audio path (as requested) -->
+  <audio id="bg-audio" src="/mnt/data/recording1(1).wav" loop autoplay></audio>
+
+  <script>
+    // Browsers often block autoplay; try to play, and if blocked, play on first user interaction.
+    const audio = document.getElementById('bg-audio');
+    audio.volume = 1.0;
+
+    audio.play().catch(() => {
+      const onFirstInteraction = () => {
+        audio.play().catch(() => {/* still blocked, nothing more to do */});
+        window.removeEventListener('click', onFirstInteraction);
+        window.removeEventListener('keydown', onFirstInteraction);
+        window.removeEventListener('touchstart', onFirstInteraction);
+      };
+      window.addEventListener('click', onFirstInteraction);
+      window.addEventListener('keydown', onFirstInteraction);
+      window.addEventListener('touchstart', onFirstInteraction);
+    });
+  </script>
+</body>
+</html>
